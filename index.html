@@ -155,6 +155,9 @@ body.filter-major .story.major h3{color:var(--ink)}
 .ph.n6{grid-template-columns:repeat(3,1fr);gap:6px}
 .ph.n6 img{height:80px;width:100%;object-fit:cover;aspect-ratio:4/3}
 .ph.n6 figure{border-radius:6px}
+.ph.n7,.ph.n8,.ph.n9{grid-template-columns:repeat(3,1fr);gap:6px}
+.ph.n7 img,.ph.n8 img,.ph.n9 img{height:80px;width:100%;object-fit:cover;aspect-ratio:4/3}
+.ph.n7 figure,.ph.n8 figure,.ph.n9 figure{border-radius:6px}
 .ph-v{float:left;width:38%;margin:0 20px 12px 0}
 .ph-v figure{overflow:visible}
 .ph-v img{aspect-ratio:3/4;height:auto;max-height:200px;object-fit:contain}
@@ -701,7 +704,7 @@ function renderStory() {
     <div class="meta"><b>${m + 1}月 · 星期${WD[d.getDay()]}</b><span>2026 年第 ${sel + 1} 天</span></div></div>`;
   if (filteredList.length) {
     h += filteredList.map((e, n) => {
-      const imgs = (e.images || []).slice(0, 6);
+      const imgs = (e.images || []).slice(0, 9);
       const ps = String(e.text || '').split(/\n+/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('');
       if (e.vertical && imgs.length) {
         return `<article class="story story-v major" style="animation-delay:${n * .07}s">
