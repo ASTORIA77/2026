@@ -10,6 +10,12 @@ desktop.ini
 *.swo
 *~
 
+# Dependencies
+node_modules/
+
+# Qoder CLI local settings
+.qoder/
+
 # Temporary
 *.tmp
 *.bak
