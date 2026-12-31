@@ -131,6 +131,7 @@ body.filter-major .story.major h3{color:var(--ink)}
 .story .tag.gold{background:#FFF2DC;color:#B66A00;box-shadow:1px 1px 2px rgba(0,0,0,0.15),2px 2px 5px rgba(0,0,0,0.1),inset 0 1px 2px rgba(255,255,255,0.6)}
 .story h3{font-size:23px;font-weight:700;line-height:1.6;margin:10px 0 20px;text-align:justify;letter-spacing:.5px}
 .story p{font-size:16.8px;color:var(--ink2);line-height:1.75;margin-top:1.4em;text-align:justify}
+.story p.author{text-align:center}
 .ph{display:grid;gap:4px 8px;margin:20px 0 12px}
 .ph.n2,.ph.n4{grid-template-columns:1fr 1fr}
 .ph.n5{grid-template-columns:repeat(6,1fr);gap:4px 5px}
@@ -705,7 +706,7 @@ function renderStory() {
   if (filteredList.length) {
     h += filteredList.map((e, n) => {
       const imgs = (e.images || []).slice(0, 9);
-      const ps = String(e.text || '').split(/\n+/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('');
+      const ps = String(e.text || '').split(/\n+/).filter(Boolean).map((p, i) => `<p${e.centeredAuthor && i === 0 ? ' class="author"' : ''}>${esc(p)}</p>`).join('');
       if (e.vertical && imgs.length) {
         return `<article class="story story-v major" style="animation-delay:${n * .07}s">
           <div class="ph-v"><figure><img src="${esc(imgs[0])}" alt="" loading="lazy"></figure></div>
@@ -713,9 +714,10 @@ function renderStory() {
         </article>`;
       }
       const phClass = `ph n${imgs.length}${e.square ? ' square' : ''}${e.imageTop ? ' image-top' : ''}${e.imageBottom ? ' image-bottom' : ''}${e.longImage ? ' long-image' : ''}`;
+      const photos = imgs.length ? `<div class="${phClass}">${imgs.map(s => `<figure><img src="${esc(s)}" alt="" loading="lazy"></figure>`).join('')}</div>` : '';
       return `<article class="story major" style="animation-delay:${n * .07}s">
         ${e.tag ? `<div class="tag${e.tag === GOLD ? ' gold' : ''}">${esc(e.tag)}</div>` : ''}<h3>${esc(e.title || '')}</h3>
-        ${imgs.length ? `<div class="${phClass}">${imgs.map(s => `<figure><img src="${esc(s)}" alt="" loading="lazy"></figure>`).join('')}</div>` : ''}${ps}</article>`;
+        ${e.imagesAfterText ? ps + photos : photos + ps}</article>`;
     }).join('');
   } else {
     const MSGS = [
